@@ -43,7 +43,7 @@ export function Reviews() {
               </div>
 
               <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#ee7a57]">
+                <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#ee7a57]" style={{ position: "relative" }}>
                   <Image
                     src={review.avatar}
                     alt={review.author}

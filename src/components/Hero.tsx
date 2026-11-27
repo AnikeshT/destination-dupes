@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section className="relative min-h-[92svh] pt-32 pb-20 flex flex-col justify-center overflow-hidden">
       {/* Background Image with Dark Scrim & Gradients */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
+      <div className="absolute inset-0 -z-10 overflow-hidden" style={{ position: "absolute" }}>
         <Image
           src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85"
           alt="Coastal paradise backdrop"
@@ -127,7 +127,7 @@ export function Hero() {
               {/* Visual Comparison Split Box */}
               <div className="grid grid-cols-2 gap-3 my-4">
                 {/* Original (Overcrowded / Overpriced) */}
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] group border border-white/10">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] group border border-white/10" style={{ position: "relative" }}>
                   <Image
                     src={currentDupe.originalImage}
                     alt={currentDupe.originalName}
@@ -154,7 +154,7 @@ export function Hero() {
                 </div>
 
                 {/* The Dupe (Uncrowded / Budget Saver) */}
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] group ring-2 ring-[#ee7a57] shadow-lg shadow-[#ee7a57]/20">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] group ring-2 ring-[#ee7a57] shadow-lg shadow-[#ee7a57]/20" style={{ position: "relative" }}>
                   <Image
                     src={currentDupe.dupeImage}
                     alt={currentDupe.dupeName}

@@ -48,9 +48,9 @@ export function DupeCard({ dupe, onOpenBooking }: DupeCardProps) {
       </div>
 
       {/* Side-by-Side Images & Cost Comparison */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 relative">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 relative" style={{ position: "relative" }}>
         {/* Original Hotspot Column */}
-        <div className="relative aspect-[16/11] sm:aspect-[4/3] overflow-hidden group/orig">
+        <div className="relative aspect-[16/11] sm:aspect-[4/3] overflow-hidden group/orig" style={{ position: "relative" }}>
           <Image
             src={dupe.originalImage}
             alt={dupe.originalName}
@@ -90,7 +90,7 @@ export function DupeCard({ dupe, onOpenBooking }: DupeCardProps) {
         </div>
 
         {/* The Vetted Dupe Column */}
-        <div className="relative aspect-[16/11] sm:aspect-[4/3] overflow-hidden group/dupe">
+        <div className="relative aspect-[16/11] sm:aspect-[4/3] overflow-hidden group/dupe" style={{ position: "relative" }}>
           <Image
             src={dupe.dupeImage}
             alt={dupe.dupeName}
