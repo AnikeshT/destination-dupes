@@ -2,49 +2,52 @@
 
 import { useState } from "react";
 import { FAQS } from "@/data/dupes";
-import { HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 relative bg-gradient-to-b from-[#050c16] via-[#0a1727]/50 to-[#050c16]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="py-28 bg-[#F5F0E6] text-[#171914] relative overflow-hidden border-b border-[#171914]/15">
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#ee7a57]/10 text-[#ee7a57] border border-[#ee7a57]/20 uppercase tracking-wider mb-3">
-            <HelpCircle className="w-3.5 h-3.5" />
-            Frequently Asked Questions
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f3eee3] tracking-tight">
-            Everything You Need To Know
+          <span className="text-xs font-space font-bold uppercase tracking-widest text-[#315CE8] block mb-2">
+            VOL. 08 // CLARITY & METHODOLOGY
+          </span>
+          <h2 className="text-4xl sm:text-5xl font-extrabold font-syne tracking-tight uppercase leading-[0.95]">
+            METHODOLOGY &
+            <br />
+            <span className="font-editorial italic font-normal text-[#171914]/75">
+              Frequent Inquiries.
+            </span>
           </h2>
-          <p className="text-[#9ba9bb] text-base mt-2">
-            Clear answers about flight connections, safety, accommodation quality, and booking.
+          <p className="text-xs font-space text-[#171914]/70 uppercase tracking-wider mt-3">
+            TRANSPARENT AUDIT DETAILS ON LOGISTICS, CRIME RATES, HOTEL STANDARDS, AND FLIGHT CONNECTIONS.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={idx}
-                className="glass-panel rounded-2xl overflow-hidden border border-white/10 transition-colors"
+                className="border border-[#171914]/20 bg-[#EFE8DA] transition-colors"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-semibold text-[#f3eee3] text-base hover:text-[#ee7a57] transition-colors"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-bold font-syne text-[#171914] text-base sm:text-lg uppercase tracking-tight hover:text-[#FF673D] transition-colors"
                 >
                   <span>{faq.q}</span>
                   {isOpen ? (
-                    <ChevronUp className="w-5 h-5 text-[#ee7a57] shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-[#FF673D] shrink-0" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-[#9ba9bb] shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-[#171914]/50 shrink-0" />
                   )}
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 text-sm text-[#9ba9bb] leading-relaxed border-t border-white/5 pt-4 animate-in fade-in duration-200">
+                  <div className="px-6 pb-6 text-sm text-[#171914]/80 leading-relaxed font-sans border-t border-[#171914]/10 pt-4">
                     {faq.a}
                   </div>
                 )}

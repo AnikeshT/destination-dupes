@@ -1,112 +1,94 @@
 import Link from "next/link";
-import { Compass, Sparkles, Send, ShieldCheck, Heart, Orbit } from "lucide-react";
+import { Compass, Sparkles, Send, ShieldCheck, Heart, Orbit, ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#02050b] text-[#8e9cb0] pt-24 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+    <footer className="bg-[#10120E] text-[#84877F] pt-24 pb-12 border-t border-[#F5F0E6]/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16 pb-16 border-b border-[#F5F0E6]/10">
           {/* Brand Col */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3 mb-4 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#ff5733] to-[#ff8c00] flex items-center justify-center text-white shadow-lg shadow-[#ff5733]/30">
-                <Orbit className="w-5 h-5 text-white" />
+            <Link href="/" className="flex items-center gap-3 mb-6 group">
+              <div className="w-8 h-8 bg-[#D7F36A] flex items-center justify-center text-[#171914]">
+                <Orbit className="w-4 h-4 text-[#171914]" />
               </div>
-              <span className="font-extrabold text-xl tracking-wider text-[#fbf8f3] uppercase font-syne">
-                DESTINATION<span className="text-[#ff5733]">DUPES</span>
+              <span className="font-extrabold text-xl tracking-wider text-[#F5F0E6] uppercase font-syne">
+                DESTINATION<span className="text-[#D7F36A]">DUPES</span>
               </span>
             </Link>
-            <p className="text-sm leading-relaxed max-w-sm text-[#8e9cb0] mb-6 font-sans">
-              The premier intelligence portal for viral destination dupes. Helping travelers bypass tourist congestion, reduce travel expenditure by up to 75%, and discover untouched parallel worlds.
+
+            <p className="text-sm font-sans text-[#84877F] max-w-sm leading-relaxed mb-6">
+              The premier independent travel publication analyzing over-tourism arbitrage. We document verified parallel coordinates that deliver identical beauty, dignity, and culture for a fraction of the cost.
             </p>
 
-            {/* Live travel desk indicator */}
-            <div className="flex items-center gap-2 mb-6 text-xs text-[#ccff00] font-space font-semibold">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ccff00] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ccff00]"></span>
-              </span>
-              <span>PARALLEL REALITY PORTAL OPERATIONAL</span>
-            </div>
-
-            {/* Newsletter Pill Input */}
-            <div className="max-w-md">
-              <span className="text-xs font-space font-bold uppercase tracking-wider text-[#fbf8f3] block mb-2">
-                Join The Private Dispatch
-              </span>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="name@domain.com"
-                  className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#ff5733] flex-1 font-space"
-                />
-                <button className="px-5 py-3 rounded-xl bg-[#ff5733] text-white font-space text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shrink-0 shadow-lg shadow-[#ff5733]/20">
-                  Subscribe
-                </button>
-              </div>
+            <div className="text-xs font-space text-[#D7F36A] uppercase tracking-wider flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D7F36A] animate-ping" />
+              <span>GLOBAL DISPATCH DESK ACTIVE // ALL 8 TWINS OPERATIONAL</span>
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Quick Twins */}
           <div>
-            <h4 className="text-xs uppercase font-space font-bold tracking-widest text-[#fbf8f3] mb-4">
-              Verified Twins
+            <h4 className="text-xs uppercase font-space font-bold tracking-widest text-[#F5F0E6] mb-4">
+              The 8 Twins
             </h4>
-            <ul className="space-y-2.5 text-xs font-space">
+            <ul className="space-y-2 text-xs font-space">
+              <li><a href="#matches" className="hover:text-white transition-colors">Ksamil (Positano Dupe)</a></li>
               <li><a href="#matches" className="hover:text-white transition-colors">Paros (Santorini Dupe)</a></li>
-              <li><a href="#matches" className="hover:text-white transition-colors">Ksamil (Amalfi Dupe)</a></li>
               <li><a href="#matches" className="hover:text-white transition-colors">Lakshadweep (Maldives Dupe)</a></li>
               <li><a href="#matches" className="hover:text-white transition-colors">Lombok (Bali Dupe)</a></li>
               <li><a href="#matches" className="hover:text-white transition-colors">Svaneti (Swiss Alps Dupe)</a></li>
-              <li><a href="#matches" className="hover:text-white transition-colors">Puglia (Amalfi Coast Dupe)</a></li>
+              <li><a href="#matches" className="hover:text-white transition-colors">Puglia (Amalfi Dupe)</a></li>
               <li><a href="#matches" className="hover:text-white transition-colors">Kanazawa (Kyoto Dupe)</a></li>
               <li><a href="#matches" className="hover:text-white transition-colors">Azores (Maui Dupe)</a></li>
             </ul>
           </div>
 
-          {/* Resources */}
+          {/* Methodology */}
           <div>
-            <h4 className="text-xs uppercase font-space font-bold tracking-widest text-[#fbf8f3] mb-4">
+            <h4 className="text-xs uppercase font-space font-bold tracking-widest text-[#F5F0E6] mb-4">
               Intelligence
             </h4>
-            <ul className="space-y-2.5 text-xs font-space">
-              <li><a href="#matches" className="hover:text-white transition-colors">Dual-Lens Wipe Tool</a></li>
-              <li><a href="#finder" className="hover:text-white transition-colors">Dupe Matchmaker Engine</a></li>
-              <li><a href="#calculator" className="hover:text-white transition-colors">Dynamic ROI Calculator</a></li>
-              <li><a href="#big-idea" className="hover:text-white transition-colors">The Parallel Thesis</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">Traveler FAQ</a></li>
+            <ul className="space-y-2 text-xs font-space">
+              <li><a href="#thesis" className="hover:text-white transition-colors">The Parallel Thesis</a></li>
+              <li><a href="#matches" className="hover:text-white transition-colors">Before/After Split Lens</a></li>
+              <li><a href="#calculator" className="hover:text-white transition-colors">Arbitrage ROI Model</a></li>
+              <li><a href="#finder" className="hover:text-white transition-colors">Discovery Matchmaker</a></li>
+              <li><a href="#faq" className="hover:text-white transition-colors">Factual Audit FAQ</a></li>
             </ul>
           </div>
 
-          {/* Trust & Ethics */}
+          {/* Dispatch Subscription */}
           <div>
-            <h4 className="text-xs uppercase font-space font-bold tracking-widest text-[#fbf8f3] mb-4">
-              Ethical Travel
+            <h4 className="text-xs uppercase font-space font-bold tracking-widest text-[#F5F0E6] mb-4">
+              Private Dispatch
             </h4>
-            <div className="space-y-3.5 text-xs font-sans leading-relaxed">
-              <div className="flex items-start gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#ccff00] shrink-0 mt-0.5" />
-                <span>100% physically vetted destinations and boutique accommodations.</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Heart className="w-4 h-4 text-[#ff5733] shrink-0 mt-0.5" />
-                <span>Reversing over-tourism by directly supporting family-run local economies.</span>
-              </div>
+            <p className="text-xs font-sans text-[#84877F] mb-4">
+              Receive secret parallel coordinates and flight flash sales directly. No spam.
+            </p>
+            <div className="flex flex-col gap-2">
+              <input
+                type="email"
+                placeholder="name@domain.com"
+                className="bg-[#171914] border border-[#F5F0E6]/15 p-3 text-xs text-[#F5F0E6] placeholder-[#84877F] focus:outline-none focus:border-[#D7F36A] font-space"
+              />
+              <button className="py-2.5 bg-[#D7F36A] text-[#171914] text-xs font-space font-bold uppercase tracking-widest hover:bg-[#F5F0E6] transition-colors">
+                SUBSCRIBE
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-space">
-          <p>© 2026 DestinationDupes.com. All rights reserved. Powered by Google Trends Travel Intelligence.</p>
-          <div className="flex gap-6 text-[#8e9cb0]">
-            <span className="hover:text-white transition-colors cursor-pointer">Privacy Charter</span>
-            <span className="hover:text-white transition-colors cursor-pointer">Editorial Methodology</span>
-            <span className="hover:text-white transition-colors cursor-pointer">Overtourism Research</span>
+        {/* Bottom Editorial Strip */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-space text-[#84877F] uppercase tracking-wider">
+          <p>© 2026 DESTINATION DUPES. ALL AUDITS INDEPENDENTLY COMPILED.</p>
+          <div className="flex gap-6">
+            <span className="hover:text-[#F5F0E6] cursor-pointer">METHODOLOGY</span>
+            <span className="hover:text-[#F5F0E6] cursor-pointer">ETHICAL TRAVEL CHARTER</span>
+            <span className="hover:text-[#F5F0E6] cursor-pointer">PRIVACY</span>
           </div>
         </div>
       </div>
     </footer>
   );
 }
-

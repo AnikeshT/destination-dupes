@@ -9,28 +9,33 @@
   --font-editorial: 'Instrument Serif', Georgia, serif;
   --font-mono-tech: 'Space Grotesk', monospace;
 
-  /* Surreal & Electric Color System */
-  --color-electric-coral: #ff5733;
-  --color-tangerine: #ff8c00;
-  --color-acid-lime: #ccff00;
-  --color-dreamy-lavender: #b8a4f9;
-  --color-deep-ocean: #040711;
-  --color-warm-cream: #fbf8f3;
-  --color-surface-obsidian: #090e1a;
-  --color-surface-card: #0d1527;
+  /* The Parallel World — Sophisticated Color System */
+  --color-ivory: #F5F0E6;
+  --color-ink: #171914;
+  --color-acid-lime: #D7F36A;
+  --color-electric-orange: #FF673D;
+  --color-muted-lavender: #B9A7D8;
+  --color-ocean-blue: #315CE8;
+  --color-ink-muted: #84877F;
+  --color-ivory-card: #EFE8DA;
+  --color-ink-card: #20241E;
 }
 
 :root {
-  --background: #040711;
-  --foreground: #fbf8f3;
+  --ivory: #F5F0E6;
+  --ink: #171914;
+  --lime: #D7F36A;
+  --orange: #FF673D;
+  --lavender: #B9A7D8;
+  --blue: #315CE8;
   --font-syne: 'Syne', sans-serif;
   --font-editorial: 'Instrument Serif', Georgia, serif;
   --font-space: 'Space Grotesk', monospace;
 }
 
 body {
-  background-color: #040711;
-  color: #fbf8f3;
+  background-color: #171914;
+  color: #F5F0E6;
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -53,105 +58,57 @@ body {
   width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #040711;
+  background: #171914;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
+  background: #2C3028;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff5733;
+  background: #D7F36A;
 }
 
-/* Surreal Glassmorphism & Liquid Panels */
-.glass-panel {
-  background: rgba(9, 14, 26, 0.72);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(251, 248, 243, 0.08);
+/* Editorial Linework & Borders */
+.border-ink-hairline {
+  border: 1px solid rgba(23, 25, 20, 0.12);
 }
 
-.glass-panel-elevated {
-  background: rgba(13, 21, 39, 0.85);
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
-  border: 1px solid rgba(251, 248, 243, 0.12);
+.border-ivory-hairline {
+  border: 1px solid rgba(245, 240, 230, 0.12);
 }
 
-.glass-panel-surreal {
-  background: linear-gradient(135deg, rgba(255, 87, 51, 0.04) 0%, rgba(184, 164, 249, 0.06) 50%, rgba(204, 255, 0, 0.03) 100%);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(251, 248, 243, 0.1);
+.border-ivory-strong {
+  border: 1px solid rgba(245, 240, 230, 0.28);
 }
 
-/* Surreal Neon Glows */
-.glow-coral {
-  box-shadow: 0 0 50px -10px rgba(255, 87, 51, 0.45);
+/* Editorial Paper Texture & Grid */
+.paper-texture {
+  background-color: #F5F0E6;
+  background-image: radial-gradient(rgba(23, 25, 20, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
 }
 
-.glow-lime {
-  box-shadow: 0 0 50px -10px rgba(204, 255, 0, 0.35);
-}
-
-.glow-lavender {
-  box-shadow: 0 0 50px -10px rgba(184, 164, 249, 0.35);
-}
-
-/* Text Mask & Gradient Fill */
-.text-gradient-surreal {
-  background: linear-gradient(135deg, #fbf8f3 20%, #ff8c00 60%, #ff5733 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-lime {
-  background: linear-gradient(135deg, #ccff00 0%, #2dd4bf 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-lavender {
-  background: linear-gradient(135deg, #fbf8f3 30%, #b8a4f9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Subtle Film Grain Noise Overlay */
-.grain-overlay {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+.ink-texture {
+  background-color: #171914;
+  background-image: radial-gradient(rgba(245, 240, 230, 0.04) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
-/* Floating Animation */
-@keyframes float-slow {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(1deg);
-  }
+/* Fluid Typography Helpers */
+.text-stroke-ivory {
+  -webkit-text-stroke: 1px rgba(245, 240, 230, 0.7);
+  color: transparent;
 }
 
-@keyframes float-reverse {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(12px) rotate(-1.5deg);
-  }
+.text-stroke-ink {
+  -webkit-text-stroke: 1.5px rgba(23, 25, 20, 0.85);
+  color: transparent;
 }
 
-.animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
+/* Micro-interaction Utilities */
+.btn-magnetic {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.animate-float-reverse {
-  animation: float-reverse 9s ease-in-out infinite;
-}
-
-.badge-savings {
-  background: linear-gradient(135deg, rgba(204, 255, 0, 0.15) 0%, rgba(45, 212, 191, 0.2) 100%);
-  border: 1px solid rgba(204, 255, 0, 0.35);
-  color: #ccff00;
+.btn-magnetic:active {
+  transform: scale(0.96);
 }
