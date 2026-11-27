@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
+import { EditorialManifesto } from "@/components/EditorialManifesto";
+import { MarqueeGallery } from "@/components/MarqueeGallery";
 import { DupeExplorer } from "@/components/DupeExplorer";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { HeadToHeadComparison } from "@/components/HeadToHeadComparison";
@@ -17,9 +19,11 @@ export default function Home() {
   const [activeBookingDupe, setActiveBookingDupe] = useState<DupeDestination | null>(null);
 
   return (
-    <main className="relative flex-1">
+    <main className="relative flex-1 overflow-x-hidden">
       <Navigation />
       <Hero />
+      <EditorialManifesto />
+      <MarqueeGallery />
       <DupeExplorer onOpenBooking={(dupe) => setActiveBookingDupe(dupe)} />
       <SavingsCalculator />
       <HeadToHeadComparison />

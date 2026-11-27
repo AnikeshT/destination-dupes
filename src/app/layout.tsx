@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Providers } from "@/components/Providers";
 
 export const metadata: Metadata = {
   title: "Destination Dupes | High-Demand Travel Alternatives & Price Audit",
@@ -19,8 +20,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className="antialiased min-h-screen flex flex-col bg-[#050c16] text-[#f3eee3]">
-        {children}
+      <body className="antialiased min-h-screen flex flex-col bg-[#050c16] text-[#f3eee3] selection:bg-[#ee7a57] selection:text-white">
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   );
