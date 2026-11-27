@@ -4,12 +4,12 @@ import { Providers } from "@/components/Providers";
 import { CustomCursor } from "@/components/CustomCursor";
 
 export const metadata: Metadata = {
-  title: "Destination Dupes — Curated Travel Alternatives & Price Intelligence",
-  description: "Experience the world's most breathtaking travel alternatives. Compare iconic hotspots against verified twin destinations that deliver identical beauty for up to 74% less.",
-  keywords: ["destination dupes", "travel dupes", "cheap alternatives to amalfi coast", "santorini alternative", "budget luxury travel", "google trends travel"],
+  title: "Destination Dupes — The World Has A Cheaper Side",
+  description: "An immersive, surreal discovery platform. Uncover breathtaking twin destinations that give you the exact same feeling without the exorbitant price tag.",
+  keywords: ["destination dupes", "travel dupes", "cheap alternatives to santorini", "maldives dupe", "surreal travel", "budget luxury travel"],
   openGraph: {
-    title: "Destination Dupes — Curated Travel Alternatives",
-    description: "Compare iconic hotspots with identical twin destinations for up to 74% less.",
+    title: "Destination Dupes — The World Has A Cheaper Side",
+    description: "Discover breathtaking twin destinations that give you the same feeling without the expensive price tag.",
     type: "website",
   },
 };
@@ -25,11 +25,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;600;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased min-h-screen flex flex-col bg-[#060b13] text-[#f7f4ee] selection:bg-[#e06341] selection:text-white font-sans">
+      <body className="antialiased min-h-screen flex flex-col bg-[#040711] text-[#fbf8f3] selection:bg-[#ff5733] selection:text-white font-sans overflow-x-hidden">
         <CustomCursor />
         <Providers>
           {children}
