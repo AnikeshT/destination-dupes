@@ -99,19 +99,22 @@ export function ParallelComparisons({ onSelectDupe }: ParallelComparisonsProps) 
                 />
 
                 {/* Dupe HUD */}
-                <div className="absolute top-6 right-6 z-20 pointer-events-none text-right">
-                  <span className="px-3 py-1 bg-[#D7F36A] text-[#171914] text-[11px] font-space font-bold uppercase tracking-wider">
+                <div
+                  className="absolute top-4 sm:top-6 right-4 sm:right-6 z-20 pointer-events-none text-right max-w-[46%] p-3 bg-black/60 backdrop-blur-md border border-[#D7F36A]/30 transition-opacity duration-200"
+                  style={{ opacity: sliderPos < 88 ? 1 : 0 }}
+                >
+                  <span className="px-2.5 py-0.5 bg-[#D7F36A] text-[#171914] text-[10px] font-space font-bold uppercase tracking-wider block sm:inline-block">
                     PARALLEL TWIN // VETTED
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold font-syne text-white mt-2 leading-none">
+                  <h3 className="text-xl sm:text-2xl font-extrabold font-syne text-white mt-1.5 leading-tight truncate">
                     {dupe.dupeName}
                   </h3>
-                  <div className="text-xs font-space text-[#D7F36A] font-semibold mt-1">
+                  <div className="text-[11px] font-space text-[#D7F36A] font-semibold mt-0.5 truncate">
                     {dupe.dupeCountry} • {dupe.vibe}
                   </div>
-                  <div className="mt-3 text-2xl font-extrabold font-syne text-[#D7F36A]">
+                  <div className="mt-2 text-xl sm:text-2xl font-extrabold font-syne text-[#D7F36A]">
                     ${dupe.dupeCost.toLocaleString()}{" "}
-                    <span className="text-xs text-white/70 font-normal font-space">/ 7 days</span>
+                    <span className="text-[10px] text-white/70 font-normal font-space">/ 7 days</span>
                   </div>
                 </div>
               </div>
@@ -134,19 +137,22 @@ export function ParallelComparisons({ onSelectDupe }: ParallelComparisonsProps) 
                 />
 
                 {/* Hotspot HUD */}
-                <div className="absolute top-6 left-6 z-20 pointer-events-none">
-                  <span className="px-3 py-1 bg-[#FF673D] text-white text-[11px] font-space font-bold uppercase tracking-wider">
+                <div
+                  className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20 pointer-events-none max-w-[46%] p-3 bg-black/60 backdrop-blur-md border border-[#FF673D]/30 transition-opacity duration-200"
+                  style={{ opacity: sliderPos > 12 ? 1 : 0 }}
+                >
+                  <span className="px-2.5 py-0.5 bg-[#FF673D] text-white text-[10px] font-space font-bold uppercase tracking-wider block sm:inline-block">
                     HOTSPOT // OVERPRICED
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold font-syne text-white mt-2 leading-none">
+                  <h3 className="text-xl sm:text-2xl font-extrabold font-syne text-white mt-1.5 leading-tight truncate">
                     {dupe.originalName}
                   </h3>
-                  <div className="text-xs font-space text-red-300 font-semibold mt-1">
+                  <div className="text-[11px] font-space text-red-300 font-semibold mt-0.5 truncate">
                     {dupe.originalCountry} • Severe Congestion
                   </div>
-                  <div className="mt-3 text-2xl font-extrabold font-syne text-red-400 line-through">
+                  <div className="mt-2 text-xl sm:text-2xl font-extrabold font-syne text-red-400 line-through">
                     ${dupe.originalCost.toLocaleString()}{" "}
-                    <span className="text-xs text-white/70 font-normal font-space">/ 7 days</span>
+                    <span className="text-[10px] text-white/70 font-normal font-space">/ 7 days</span>
                   </div>
                 </div>
               </div>

@@ -1,19 +1,62 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useEffect, useRef } from "react";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { ArrowRight, Compass, Info, Scale } from "lucide-react";
 
 export function ParallelThesis() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      // Staggered reveal of the three architectural columns
+      gsap.from(".thesis-column", {
+        y: 40,
+        opacity: 0,
+        stagger: 0.18,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 75%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      // Headline scrub illumination
+      gsap.from(".thesis-title-line", {
+        y: 30,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.9,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+        },
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="thesis" className="py-28 bg-[#F5F0E6] text-[#171914] relative overflow-hidden border-b border-[#171914]/15">
+    <section
+      id="thesis"
+      ref={containerRef}
+      className="py-28 bg-[#F5F0E6] text-[#171914] relative overflow-hidden border-b border-[#171914]/15"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
         {/* Editorial Section Number & Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[#171914]/20">
           <div>
-            <span className="text-xs font-space font-bold uppercase tracking-widest text-[#FF673D] block mb-2">
+            <span className="thesis-title-line text-xs font-space font-bold uppercase tracking-widest text-[#FF673D] block mb-2">
               VOL. 02 // ESSAY & DATA AUDIT
             </span>
-            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold font-syne tracking-tight uppercase leading-[0.95]">
+            <h2 className="thesis-title-line text-4xl sm:text-6xl lg:text-7xl font-extrabold font-syne tracking-tight uppercase leading-[0.95]">
               THE GEOGRAPHY WAS NEVER EXCLUSIVE.
               <br />
               <span className="font-editorial italic font-normal text-[#171914]/75">
@@ -21,7 +64,7 @@ export function ParallelThesis() {
               </span>
             </h2>
           </div>
-          <div className="max-w-xs text-xs font-space text-[#171914]/70 leading-relaxed uppercase tracking-wider">
+          <div className="thesis-title-line max-w-xs text-xs font-space text-[#171914]/70 leading-relaxed uppercase tracking-wider">
             HOW ALGORITHMIC TOURISM CONCENTRATED 50M TRAVELERS INTO 10 COORDINATES—AND HOW WE UNPACKED THE PARALLEL TWINS.
           </div>
         </div>
@@ -29,7 +72,7 @@ export function ParallelThesis() {
         {/* 3 Stark Architectural Columns */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-b border-[#171914]/20">
           {/* Column 1 */}
-          <div className="p-8 lg:p-12 md:border-r border-b md:border-b-0 border-[#171914]/20 flex flex-col justify-between">
+          <div className="thesis-column p-8 lg:p-12 md:border-r border-b md:border-b-0 border-[#171914]/20 flex flex-col justify-between">
             <div>
               <span className="text-xs font-space font-bold uppercase tracking-wider text-[#171914]/40 block mb-4">
                 01 / THE CONGESTION FUNNEL
@@ -48,7 +91,7 @@ export function ParallelThesis() {
           </div>
 
           {/* Column 2 */}
-          <div className="p-8 lg:p-12 md:border-r border-b md:border-b-0 border-[#171914]/20 flex flex-col justify-between bg-[#EFE8DA]">
+          <div className="thesis-column p-8 lg:p-12 md:border-r border-b md:border-b-0 border-[#171914]/20 flex flex-col justify-between bg-[#EFE8DA]">
             <div>
               <span className="text-xs font-space font-bold uppercase tracking-wider text-[#315CE8] block mb-4">
                 02 / THE GEOLOGIC TWIN
@@ -67,7 +110,7 @@ export function ParallelThesis() {
           </div>
 
           {/* Column 3 */}
-          <div className="p-8 lg:p-12 flex flex-col justify-between">
+          <div className="thesis-column p-8 lg:p-12 flex flex-col justify-between">
             <div>
               <span className="text-xs font-space font-bold uppercase tracking-wider text-[#171914]/40 block mb-4">
                 03 / THE ECONOMIC REALITY
