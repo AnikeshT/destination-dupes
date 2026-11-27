@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #050c16;
+    --bg-surface: #0a1727;
+    --bg-surface-elevated: #112239;
+    --fg-primary: #f3eee3;
+    --fg-secondary: #9ba9bb;
+    --fg-muted: #64748b;
+    --accent: #ee7a57;
+    --accent-hover: #fa8f6e;
+    --accent-gold: #f59e0b;
+    --emerald-save: #10b981;
+    --border-subtle: rgba(243, 238, 227, 0.1);
+    --border-strong: rgba(243, 238, 227, 0.22);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--fg-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050c16;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b2d48;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ee7a57;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(10, 23, 39, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(243, 238, 227, 0.1);
+}
+
+.glass-pill {
+  background: rgba(243, 238, 227, 0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(243, 238, 227, 0.14);
+}
+
+.glow-accent {
+  box-shadow: 0 0 35px -5px rgba(238, 122, 87, 0.3);
+}
+
+.badge-savings {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.3) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #34d399;
+}
