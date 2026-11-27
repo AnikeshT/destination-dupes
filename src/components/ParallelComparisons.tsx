@@ -3,279 +3,235 @@
 import { useState } from "react";
 import Image from "next/image";
 import { DUPES_DATA, DupeDestination } from "@/data/dupes";
-import { Sparkles, MoveHorizontal, ArrowRight, MapPin, DollarSign, Users, AlertCircle, CheckCircle2, ChevronRight } from "lucide-react";
-import { AnimeCounter } from "@/components/AnimeCounter";
+import { Search, Sparkles, ArrowRight, MapPin, Calendar, Check, Plane, Users } from "lucide-react";
 
 interface ParallelComparisonsProps {
   onSelectDupe?: (dupe: DupeDestination) => void;
 }
 
 export function ParallelComparisons({ onSelectDupe }: ParallelComparisonsProps) {
-  const [selectedIdx, setSelectedIdx] = useState(0);
-  const [sliderPos, setSliderPos] = useState(50);
-  const [isDragging, setIsDragging] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
-  const dupe = DUPES_DATA[selectedIdx];
+  const filtered = DUPES_DATA.filter((d) => {
+    const matchesCategory = selectedCategory === "all" || d.category === selectedCategory;
+    const q = searchQuery.toLowerCase();
+    const matchesSearch =
+      !q ||
+      d.originalName.toLowerCase().includes(q) ||
+      d.originalCountry.toLowerCase().includes(q) ||
+      d.dupeName.toLowerCase().includes(q) ||
+      d.dupeCountry.toLowerCase().includes(q) ||
+      d.vibe.toLowerCase().includes(q);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const pct = Math.max(5, Math.min(95, (x / rect.width) * 100));
-    setSliderPos(pct);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length === 0) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.touches[0].clientX - rect.left;
-    const pct = Math.max(5, Math.min(95, (x / rect.width) * 100));
-    setSliderPos(pct);
-  };
+    return matchesCategory && matchesSearch;
+  });
 
   return (
-    <section id="matches" className="py-28 bg-[#171914] text-[#F5F0E6] relative overflow-hidden border-b border-[#F5F0E6]/10">
+    <section id="explore" className="py-24 bg-[#171914] text-[#F5F0E6] relative overflow-hidden border-b border-[#F5F0E6]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 pb-8 border-b border-[#F5F0E6]/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#F5F0E6]/10 mb-10">
           <div>
             <span className="text-xs font-space font-bold uppercase tracking-widest text-[#D7F36A] block mb-2">
-              VOL. 03 // EDITORIAL COMPARISON ENGINE
+              DISCOVER TRAVEL ALTERNATIVES
             </span>
-            <h2 className="text-4xl sm:text-6xl font-extrabold font-syne tracking-tight uppercase">
-              SPLIT THE REALITY:
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-syne tracking-tight uppercase leading-[0.98] sm:leading-[0.95]">
+              EXPLORE DESTINATION
               <br />
               <span className="font-editorial italic font-normal text-[#FF673D]">
-                Hotspot vs Parallel Twin
+                Side-by-Side Alternatives.
               </span>
             </h2>
           </div>
-          <div className="max-w-md text-xs font-space text-[#84877F] leading-relaxed uppercase tracking-wider">
-            DRAG THE DIVIDER LINE HORIZONTALLY TO PEEL BACK OVERPRICED HOTSPOTS AND REVEAL THE UNTOUCHED TWIN CODES BENEATH.
+          <p className="max-w-md text-xs font-space text-[#84877F] uppercase tracking-wider leading-relaxed">
+            COMPARE FAMOUS BUCKET-LIST HOTSPOTS AGAINST VETTED DESTINATIONS THAT DELIVER A SIMILAR TRAVEL FEELING WITHOUT THE INFLATED EXPENSE.
+          </p>
+        </div>
+
+        {/* Search & Category Filter Controls */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-12">
+          {/* Search Box */}
+          <div className="relative flex-1 max-w-md">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#84877F]" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search destinations (e.g. Santorini, Maldives, Amalfi, Bali, Alps)..."
+              className="w-full bg-[#20241E] border border-[#F5F0E6]/15 pl-11 pr-4 py-3 text-xs text-[#F5F0E6] placeholder-[#84877F] focus:outline-none focus:border-[#D7F36A] font-space"
+            />
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { id: "all", label: "All (8)" },
+              { id: "beach", label: "Beach & Coast" },
+              { id: "island", label: "Islands" },
+              { id: "mountain", label: "Mountains & Alps" },
+              { id: "city", label: "Historic Cities" },
+              { id: "nature", label: "Wild Nature" },
+            ].map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`text-xs font-space uppercase tracking-wider px-3.5 py-2.5 transition-all border ${
+                  selectedCategory === cat.id
+                    ? "bg-[#D7F36A] text-[#171914] border-[#D7F36A] font-bold"
+                    : "bg-[#20241E] text-[#84877F] border-[#F5F0E6]/15 hover:border-[#F5F0E6]/30 hover:text-white"
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Destination Pair Selector Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none mb-10 border-b border-[#F5F0E6]/10">
-          {DUPES_DATA.map((item, idx) => (
-            <button
-              key={item.id}
-              onClick={() => setSelectedIdx(idx)}
-              className={`text-xs font-space px-4 py-3 whitespace-nowrap transition-all uppercase tracking-wider font-semibold border ${
-                selectedIdx === idx
-                  ? "bg-[#D7F36A] text-[#171914] border-[#D7F36A]"
-                  : "bg-transparent text-[#84877F] hover:text-[#F5F0E6] border-[#F5F0E6]/15 hover:border-[#F5F0E6]/40"
-              }`}
-            >
-              {item.originalName} ➔ {item.dupeName}
-            </button>
-          ))}
-        </div>
-
-        {/* Master Interactive Comparison Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-          {/* Left / Center: Interactive Before/After Split Viewer */}
-          <div className="lg:col-span-8">
+        {/* Comparison Cards Grid */}
+        <div className="space-y-12">
+          {filtered.map((dupe) => (
             <div
-              onMouseDown={() => setIsDragging(true)}
-              onMouseUp={() => setIsDragging(false)}
-              onMouseLeave={() => setIsDragging(false)}
-              onMouseMove={handleMouseMove}
-              onTouchStart={() => setIsDragging(true)}
-              onTouchEnd={() => setIsDragging(false)}
-              onTouchMove={handleTouchMove}
-              className="relative aspect-[16/10] sm:aspect-[21/11] w-full overflow-hidden cursor-ew-resize select-none border border-[#F5F0E6]/20 bg-[#20241E] shadow-2xl"
-              style={{ position: "relative" }}
+              key={dupe.id}
+              className="bg-[#20241E] border border-[#F5F0E6]/15 p-6 sm:p-10 shadow-2xl flex flex-col justify-between"
             >
-              {/* Base Layer: Verified Dupe (Right/Bottom) */}
-              <div className="absolute inset-0" style={{ position: "absolute" }}>
-                <Image
-                  src={dupe.dupeImage}
-                  alt={dupe.dupeName}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 800px"
-                  className="object-cover filter brightness-[0.92] contrast-105"
-                />
-
-                {/* Dupe HUD */}
-                <div
-                  className="absolute top-4 sm:top-6 right-4 sm:right-6 z-20 pointer-events-none text-right max-w-[46%] p-3 bg-black/60 backdrop-blur-md border border-[#D7F36A]/30 transition-opacity duration-200"
-                  style={{ opacity: sliderPos < 88 ? 1 : 0 }}
-                >
-                  <span className="px-2.5 py-0.5 bg-[#D7F36A] text-[#171914] text-[10px] font-space font-bold uppercase tracking-wider block sm:inline-block">
-                    PARALLEL TWIN // VETTED
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-extrabold font-syne text-white mt-1.5 leading-tight truncate">
-                    {dupe.dupeName}
-                  </h3>
-                  <div className="text-[11px] font-space text-[#D7F36A] font-semibold mt-0.5 truncate">
-                    {dupe.dupeCountry} • {dupe.vibe}
-                  </div>
-                  <div className="mt-2 text-xl sm:text-2xl font-extrabold font-syne text-[#D7F36A]">
-                    ${dupe.dupeCost.toLocaleString()}{" "}
-                    <span className="text-[10px] text-white/70 font-normal font-space">/ 7 days</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Overlaid Layer: Overcrowded Hotspot (Left/Top with clipPath) */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  position: "absolute",
-                  clipPath: `polygon(0% 0%, ${sliderPos}% 0%, ${sliderPos}% 100%, 0% 100%)`,
-                }}
-              >
-                <Image
-                  src={dupe.originalImage}
-                  alt={dupe.originalName}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 800px"
-                  className="object-cover filter brightness-[0.7] contrast-110"
-                />
-
-                {/* Hotspot HUD */}
-                <div
-                  className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20 pointer-events-none max-w-[46%] p-3 bg-black/60 backdrop-blur-md border border-[#FF673D]/30 transition-opacity duration-200"
-                  style={{ opacity: sliderPos > 12 ? 1 : 0 }}
-                >
-                  <span className="px-2.5 py-0.5 bg-[#FF673D] text-white text-[10px] font-space font-bold uppercase tracking-wider block sm:inline-block">
-                    HOTSPOT // OVERPRICED
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-extrabold font-syne text-white mt-1.5 leading-tight truncate">
-                    {dupe.originalName}
-                  </h3>
-                  <div className="text-[11px] font-space text-red-300 font-semibold mt-0.5 truncate">
-                    {dupe.originalCountry} • Severe Congestion
-                  </div>
-                  <div className="mt-2 text-xl sm:text-2xl font-extrabold font-syne text-red-400 line-through">
-                    ${dupe.originalCost.toLocaleString()}{" "}
-                    <span className="text-[10px] text-white/70 font-normal font-space">/ 7 days</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Draggable Line & Handle */}
-              <div
-                className="absolute top-0 bottom-0 z-30 pointer-events-none"
-                style={{ left: `${sliderPos}%`, transform: "translateX(-50%)" }}
-              >
-                <div className="w-[2px] h-full bg-[#D7F36A] shadow-[0_0_15px_#D7F36A]" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#171914] text-[#D7F36A] border-2 border-[#D7F36A] flex items-center justify-center shadow-xl">
-                  <MoveHorizontal className="w-4 h-4 animate-pulse" />
-                </div>
-              </div>
-
-              {/* Bottom Peel Ticker */}
-              <div className="absolute bottom-4 left-6 right-6 z-20 pointer-events-none flex items-center justify-between text-xs font-space">
-                <span className="bg-[#171914]/80 text-[#84877F] px-3 py-1 border border-white/10 hidden sm:inline-block">
-                  DRAG SLIDER HORIZONTALLY
-                </span>
-                <span className="bg-[#171914]/90 text-[#D7F36A] px-3 py-1 border border-[#D7F36A]/40 font-bold ml-auto">
-                  RETAINED: ${dupe.savedAmount.toLocaleString()} ({dupe.savingsPercent}%)
-                </span>
-              </div>
-            </div>
-
-            {/* Topographic Verdict Text */}
-            <div className="mt-6 p-6 bg-[#20241E] border border-[#F5F0E6]/10">
-              <span className="text-xs font-space uppercase font-bold tracking-widest text-[#FF673D] block mb-2">
-                TOPOGRAPHIC INTELLIGENCE & VERDICT
-              </span>
-              <p className="text-base font-editorial italic text-[#F5F0E6]/90 leading-relaxed">
-                "{dupe.whyDupeWins}"
-              </p>
-            </div>
-          </div>
-
-          {/* Right Column: Line-by-Line Financial Audit & Facts */}
-          <div className="lg:col-span-4 bg-[#20241E] p-8 border border-[#F5F0E6]/15 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#F5F0E6]/10 mb-6">
-                <span className="text-xs font-space uppercase font-bold tracking-widest text-[#84877F]">
-                  7-DAY COST AUDIT
-                </span>
-                <span className="text-xs font-space font-bold px-2 py-0.5 bg-[#D7F36A] text-[#171914]">
-                  -{dupe.savingsPercent}%
-                </span>
-              </div>
-
-              {/* Line Items */}
-              <div className="space-y-4 text-xs font-space pb-6 border-b border-[#F5F0E6]/10">
-                <div className="flex items-center justify-between">
-                  <span className="text-[#84877F]">Boutique Accommodation</span>
-                  <div className="text-right">
-                    <span className="text-red-400 line-through mr-2 font-mono">
-                      ${Math.round(dupe.originalCost * 0.55).toLocaleString()}
-                    </span>
-                    <span className="text-[#D7F36A] font-bold font-mono">
-                      ${Math.round(dupe.dupeCost * 0.5).toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-[#84877F]">Dining & Local Wine (2p)</span>
-                  <div className="text-right">
-                    <span className="text-red-400 line-through mr-2 font-mono">
-                      ${Math.round(dupe.originalCost * 0.28).toLocaleString()}
-                    </span>
-                    <span className="text-[#D7F36A] font-bold font-mono">
-                      ${Math.round(dupe.dupeCost * 0.32).toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-[#84877F]">Local Transit & Excursions</span>
-                  <div className="text-right">
-                    <span className="text-red-400 line-through mr-2 font-mono">
-                      ${Math.round(dupe.originalCost * 0.17).toLocaleString()}
-                    </span>
-                    <span className="text-[#D7F36A] font-bold font-mono">
-                      ${Math.round(dupe.dupeCost * 0.18).toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Big Total Retained */}
-              <div className="py-6 border-b border-[#F5F0E6]/10">
-                <span className="text-[11px] font-space uppercase text-[#84877F] tracking-wider block">
-                  NET CAPITAL SAVED
-                </span>
-                <div className="text-4xl font-extrabold font-syne text-[#D7F36A] my-1">
-                  ${dupe.savedAmount.toLocaleString()}
-                </div>
-                <span className="text-[11px] font-space text-[#84877F] block">
-                  Based on verified average shoulder season rates.
-                </span>
-              </div>
-
-              {/* Logistics Summary */}
-              <div className="py-6 space-y-2 text-xs font-sans text-[#F5F0E6]/80">
+              {/* Card Header & Savings Pill */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#F5F0E6]/10 mb-8">
                 <div>
-                  <strong className="font-space uppercase text-[#D7F36A] text-[10px] block">FLIGHT GATEWAY:</strong>
-                  {dupe.flightHub}
+                  <span className="text-[11px] font-space font-bold uppercase tracking-widest text-[#84877F] block">
+                    DESTINATION SWAP // {dupe.vibe.toUpperCase()}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold font-syne uppercase text-white mt-1">
+                    {dupe.originalName} ➔ {dupe.dupeName}
+                  </h3>
                 </div>
-                <div>
-                  <strong className="font-space uppercase text-[#D7F36A] text-[10px] block">IDEAL WINDOW:</strong>
-                  {dupe.bestTimeToVisit}
+
+                <div className="flex items-center gap-3">
+                  <span className="px-3 py-1 bg-[#D7F36A] text-[#171914] text-xs font-space font-bold uppercase tracking-wider">
+                    SAVE {dupe.savingsPercent}% (${dupe.savedAmount.toLocaleString()} LESS)
+                  </span>
                 </div>
               </div>
-            </div>
 
-            {/* Action */}
-            <button
-              onClick={() => onSelectDupe && onSelectDupe(dupe)}
-              className="w-full py-4 bg-[#FF673D] hover:bg-[#F5F0E6] hover:text-[#171914] text-white font-space font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 mt-4"
-            >
-              <span>INSPECT 5-DAY BLUEPRINT</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+              {/* Two Visual Photos: Original vs Alternative */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                {/* Original Hotspot */}
+                <div className="bg-[#171914] border border-[#F5F0E6]/10 p-4">
+                  <div className="flex items-center justify-between text-xs font-space mb-2.5">
+                    <span className="text-red-400 font-bold uppercase">
+                      ORIGINAL DESTINATION
+                    </span>
+                    <span className="text-[#84877F] uppercase">{dupe.originalCountry}</span>
+                  </div>
+
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#F5F0E6]/10 mb-3" style={{ position: "relative" }}>
+                    <Image
+                      src={dupe.originalImage}
+                      alt={dupe.originalName}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 550px"
+                      className="object-cover filter brightness-90"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 text-white">
+                      <h4 className="text-xl font-bold font-syne uppercase">
+                        {dupe.originalName}
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-[#F5F0E6]/10 text-xs font-space">
+                    <span className="text-[#84877F]">Estimated 7-Day Stay:</span>
+                    <span className="text-base font-bold text-red-400 line-through font-mono">
+                      ${dupe.originalCost.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Alternative Dupe */}
+                <div className="bg-[#171914] border-2 border-[#D7F36A] p-4 shadow-lg">
+                  <div className="flex items-center justify-between text-xs font-space mb-2.5">
+                    <span className="text-[#D7F36A] font-bold uppercase">
+                      ALTERNATIVE DESTINATION
+                    </span>
+                    <span className="text-[#D7F36A] font-bold uppercase">{dupe.dupeCountry}</span>
+                  </div>
+
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#F5F0E6]/10 mb-3" style={{ position: "relative" }}>
+                    <Image
+                      src={dupe.dupeImage}
+                      alt={dupe.dupeName}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 550px"
+                      className="object-cover filter brightness-95"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 text-white">
+                      <h4 className="text-xl font-bold font-syne uppercase">
+                        {dupe.dupeName}
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-[#F5F0E6]/10 text-xs font-space">
+                    <span className="text-[#84877F]">Estimated 7-Day Stay:</span>
+                    <span className="text-xl font-extrabold text-[#D7F36A] font-mono">
+                      ${dupe.dupeCost.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Clear Contextual Comparison: Why Comparable vs What Is Different */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-[#171914] border border-[#F5F0E6]/10 mb-8">
+                <div>
+                  <span className="text-xs font-space font-bold uppercase tracking-wider text-[#D7F36A] block mb-2">
+                    ✓ WHY THEY ARE COMPARABLE
+                  </span>
+                  <p className="text-sm font-sans text-[#F5F0E6]/90 leading-relaxed">
+                    {dupe.whyDupeWins}
+                  </p>
+                </div>
+
+                <div>
+                  <span className="text-xs font-space font-bold uppercase tracking-wider text-[#FF673D] block mb-2">
+                    ⚡ WHAT MAKES IT DIFFERENT
+                  </span>
+                  <ul className="space-y-1.5 text-xs font-sans text-[#84877F]">
+                    {dupe.dupeHighlights.slice(0, 2).map((h, i) => (
+                      <li key={i} className="flex items-start gap-2 text-[#F5F0E6]/80">
+                        <span className="text-[#D7F36A]">•</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Practical Logistics Bar & CTA */}
+              <div className="pt-6 border-t border-[#F5F0E6]/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div className="flex flex-wrap items-center gap-6 text-xs font-space text-[#84877F]">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-[#D7F36A]" />
+                    <span>Best Time: <strong className="text-white">{dupe.bestTimeToVisit.split("(")[0]}</strong></span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Plane className="w-4 h-4 text-[#D7F36A]" />
+                    <span>Gateway: <strong className="text-white">{dupe.flightHub.split("+")[0]}</strong></span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectDupe && onSelectDupe(dupe)}
+                  className="w-full sm:w-auto px-8 py-3.5 bg-[#FF673D] hover:bg-[#F5F0E6] hover:text-[#171914] text-white font-space font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+                >
+                  <span>EXPLORE THIS ALTERNATIVE</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

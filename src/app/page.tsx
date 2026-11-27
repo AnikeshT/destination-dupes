@@ -3,12 +3,11 @@
 import { useState } from "react";
 import { Navigation } from "@/components/Navigation";
 import { ParallelHero } from "@/components/ParallelHero";
-import { ParallelThesis } from "@/components/ParallelThesis";
+import { HowItWorks } from "@/components/HowItWorks";
 import { ParallelComparisons } from "@/components/ParallelComparisons";
-import { ParallelCalculator } from "@/components/ParallelCalculator";
 import { ParallelFinder } from "@/components/ParallelFinder";
+import { ParallelCalculator } from "@/components/ParallelCalculator";
 import { ParallelMoodboard } from "@/components/ParallelMoodboard";
-import { ParallelPinnedStory } from "@/components/ParallelPinnedStory";
 import { Faq } from "@/components/Faq";
 import { ParallelFinalCta } from "@/components/ParallelFinalCta";
 import { Footer } from "@/components/Footer";
@@ -20,40 +19,37 @@ export default function Home() {
 
   return (
     <main className="relative flex-1 overflow-x-hidden bg-[#171914] text-[#F5F0E6]">
-      {/* Editorial Navigation */}
+      {/* 01 // Editorial Navigation with Quick Links */}
       <Navigation />
 
-      {/* 01 // The Rebuilt Hero Experience */}
+      {/* 02 // Hero Experience: 5-Second Clarity & Instant Visual Comparison */}
       <ParallelHero />
 
-      {/* 02 // Oversized Editorial Thesis (Warm Ivory Canvas) */}
-      <ParallelThesis />
+      {/* 03 // 5-Step Clear Journey: Why Pay More For Your Dream Destination? */}
+      <HowItWorks />
 
-      {/* 03 // Reimagined Editorial Comparisons & Split-Screen Wipe */}
+      {/* 04 // Interactive Side-by-Side Comparisons with Search & Filters */}
       <ParallelComparisons onSelectDupe={(dupe) => setActiveBookingDupe(dupe)} />
 
-      {/* 04 // Transformed Arbitrage ROI Calculator (Savings Centerpiece) */}
-      <ParallelCalculator />
-
-      {/* 05 // Visual Discovery Interface (Dupe Matchmaker) */}
+      {/* 05 // Dupe Finder: Discover Alternatives Matching Your Style & Budget */}
       <ParallelFinder onOpenBooking={(dupe) => setActiveBookingDupe(dupe)} />
 
-      {/* 06 // Cinematic Asymmetrical Moodboard */}
+      {/* 06 // Trip Savings Calculator: Real Cost Audit */}
+      <ParallelCalculator />
+
+      {/* 07 // Authentic Travel Photography Gallery */}
       <ParallelMoodboard />
 
-      {/* 07 // Deep Expedition Dispatches (Pinned Comparative Narrative) */}
-      <ParallelPinnedStory />
-
-      {/* 08 // Factual Audit & Methodology FAQ */}
+      {/* 08 // Clear Travel FAQ & Methodology */}
       <Faq />
 
-      {/* 09 // Editorial Closing Finale */}
+      {/* 09 // Friendly Closing Call to Action */}
       <ParallelFinalCta />
 
       {/* 10 // Footer */}
       <Footer />
 
-      {/* Blueprint / Concierge Modal */}
+      {/* Concierge Trip Guide Modal */}
       <BookingModal
         dupe={activeBookingDupe}
         onClose={() => setActiveBookingDupe(null)}

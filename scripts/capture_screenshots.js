@@ -20,40 +20,43 @@ async function main() {
   await new Promise((r) => setTimeout(r, 2000)); // wait for intro animations to settle
 
   const outDir = path.join(__dirname, "../screenshots");
-  if (!fs.existsSync(outDir)) {
-    fs.mkdirSync(outDir, { recursive: true });
-  }
+  const artifactDir = "C:\\Users\\Abc\\.gemini\\antigravity\\brain\\56d58836-a2cb-45f6-a43b-bb654434ec4a\\screenshots";
+  [outDir, artifactDir].forEach((dir) => {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  });
+
+  const saveScreenshots = async (name) => {
+    await page.screenshot({ path: path.join(outDir, name) });
+    await page.screenshot({ path: path.join(artifactDir, name) });
+    console.log(`Captured ${name}`);
+  };
 
   // 1. Desktop Hero
-  await page.screenshot({ path: path.join(outDir, "01_desktop_hero.png") });
-  console.log("Captured 01_desktop_hero.png");
+  await saveScreenshots("01_desktop_hero.png");
 
-  // 2. Scroll to Thesis
+  // 2. Scroll to How It Works (User Journey)
   await page.evaluate(() => {
-    const el = document.getElementById("thesis");
+    const el = document.getElementById("how-it-works");
     if (el) el.scrollIntoView();
   });
   await new Promise((r) => setTimeout(r, 1200));
-  await page.screenshot({ path: path.join(outDir, "02_desktop_thesis.png") });
-  console.log("Captured 02_desktop_thesis.png");
+  await saveScreenshots("02_desktop_how_it_works.png");
 
-  // 3. Scroll to Matches
+  // 3. Scroll to Comparisons
   await page.evaluate(() => {
-    const el = document.getElementById("matches");
+    const el = document.getElementById("explore");
     if (el) el.scrollIntoView();
   });
   await new Promise((r) => setTimeout(r, 1200));
-  await page.screenshot({ path: path.join(outDir, "03_desktop_matches.png") });
-  console.log("Captured 03_desktop_matches.png");
+  await saveScreenshots("03_desktop_comparisons.png");
 
-  // 4. Scroll to Calculator
+  // 4. Scroll to Savings Calculator
   await page.evaluate(() => {
-    const el = document.getElementById("calculator");
+    const el = document.getElementById("savings");
     if (el) el.scrollIntoView();
   });
   await new Promise((r) => setTimeout(r, 1200));
-  await page.screenshot({ path: path.join(outDir, "04_desktop_calculator.png") });
-  console.log("Captured 04_desktop_calculator.png");
+  await saveScreenshots("04_desktop_calculator.png");
 
   // 5. Scroll to Finder
   await page.evaluate(() => {
@@ -61,15 +64,13 @@ async function main() {
     if (el) el.scrollIntoView();
   });
   await new Promise((r) => setTimeout(r, 1200));
-  await page.screenshot({ path: path.join(outDir, "05_desktop_finder.png") });
-  console.log("Captured 05_desktop_finder.png");
+  await saveScreenshots("05_desktop_finder.png");
 
   // 6. Mobile Hero
   await page.setViewport({ width: 390, height: 844 });
   await page.evaluate(() => window.scrollTo(0, 0));
   await new Promise((r) => setTimeout(r, 1200));
-  await page.screenshot({ path: path.join(outDir, "06_mobile_hero.png") });
-  console.log("Captured 06_mobile_hero.png");
+  await saveScreenshots("06_mobile_hero.png");
 
   await browser.close();
   console.log("All screenshots captured successfully!");

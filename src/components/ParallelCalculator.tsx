@@ -22,24 +22,24 @@ export function ParallelCalculator() {
   const crowdReduction = Math.round(((dupe.originalCrowdScore - dupe.dupeCrowdScore) / dupe.originalCrowdScore) * 100);
 
   return (
-    <section id="calculator" className="py-28 bg-[#F5F0E6] text-[#171914] relative overflow-hidden border-b border-[#171914]/15">
+    <section id="savings" className="py-28 bg-[#F5F0E6] text-[#171914] relative overflow-hidden border-b border-[#171914]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#171914]/20">
           <div>
             <span className="text-xs font-space font-bold uppercase tracking-widest text-[#315CE8] block mb-2">
-              VOL. 04 // DYNAMIC ARBITRAGE MODEL
+              TRIP SAVINGS ESTIMATOR // REAL PRICE COMPARISON
             </span>
             <h2 className="text-4xl sm:text-6xl font-extrabold font-syne tracking-tight uppercase leading-[0.95]">
-              CALCULATE YOUR
+              SEE HOW MUCH
               <br />
               <span className="font-editorial italic font-normal text-[#171914]/75">
-                Exact Trip Dividend.
+                You Could Save.
               </span>
             </h2>
           </div>
           <p className="max-w-md text-xs font-space text-[#171914]/70 uppercase tracking-wider leading-relaxed">
-            ADJUST PARTY SIZE, NIGHTS, AND TRAVEL CLASS. THE CALCULATOR SIMULATES REAL MARKET RATES FOR HOTELS, TRANSFERS, AND DINING.
+            CHOOSE A DESTINATION SWAP, ADJUST YOUR GROUP SIZE AND TRIP LENGTH, AND SEE YOUR ESTIMATED BUDGET DIFFERENCE BASED ON REAL TRAVEL DATA.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export function ParallelCalculator() {
               {/* Destination Selector */}
               <div>
                 <label className="text-xs font-space font-bold uppercase tracking-widest text-[#171914]/60 block mb-3">
-                  01 // SELECT DESTINATION TWIN
+                  01 // CHOOSE DESTINATION ALTERNATIVE
                 </label>
                 <select
                   value={selectedDupeId}
@@ -71,7 +71,7 @@ export function ParallelCalculator() {
                 <div className="flex justify-between items-center mb-3">
                   <label className="text-xs font-space font-bold uppercase tracking-widest text-[#171914]/60 flex items-center gap-2">
                     <Users className="w-3.5 h-3.5 text-[#315CE8]" />
-                    02 // PARTY SIZE
+                    02 // NUMBER OF TRAVELERS
                   </label>
                   <span className="text-xs font-space font-bold px-3 py-1 bg-[#171914] text-[#F5F0E6]">
                     {travelers} {travelers === 1 ? "TRAVELER" : "TRAVELERS"}
@@ -92,7 +92,7 @@ export function ParallelCalculator() {
                 <div className="flex justify-between items-center mb-3">
                   <label className="text-xs font-space font-bold uppercase tracking-widest text-[#171914]/60 flex items-center gap-2">
                     <Moon className="w-3.5 h-3.5 text-[#315CE8]" />
-                    03 // DURATION ON LOCATION
+                    03 // TRIP DURATION
                   </label>
                   <span className="text-xs font-space font-bold px-3 py-1 bg-[#171914] text-[#F5F0E6]">
                     {nights} NIGHTS
@@ -111,7 +111,7 @@ export function ParallelCalculator() {
               {/* Comfort Tier Buttons */}
               <div>
                 <label className="text-xs font-space font-bold uppercase tracking-widest text-[#171914]/60 block mb-3">
-                  04 // COMFORT & DINING CLASS
+                  04 // TRAVEL COMFORT LEVEL
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
@@ -137,7 +137,7 @@ export function ParallelCalculator() {
             </div>
 
             <div className="pt-8 mt-8 border-t border-[#171914]/15 text-xs font-space text-[#171914]/60">
-              AUDIT DATA MODEL: Includes 4-star boutique suites, dining, and internal excursions.
+              ESTIMATE METHODOLOGY: Based on average boutique lodging, local dining, and ground transit during shoulder season.
             </div>
           </div>
 
@@ -145,7 +145,7 @@ export function ParallelCalculator() {
           <div className="lg:col-span-6 p-8 lg:p-12 bg-[#171914] text-[#F5F0E6] flex flex-col justify-between">
             <div>
               <span className="text-xs font-space font-bold uppercase tracking-widest text-[#D7F36A] block mb-2">
-                NET ESTIMATED CAPITAL RETAINED
+                ESTIMATED MONEY SAVED
               </span>
 
               {/* Giant Animated Savings Hero */}
@@ -154,20 +154,20 @@ export function ParallelCalculator() {
               </div>
 
               <div className="inline-block px-3 py-1 bg-[#D7F36A]/15 border border-[#D7F36A]/30 text-[#D7F36A] text-xs font-space uppercase font-bold tracking-wider mb-8">
-                {dupe.savingsPercent}% BUDGET REDUCTION • {crowdReduction}% FEWER TOURISTS
+                {dupe.savingsPercent}% AVERAGE SAVINGS • {crowdReduction}% FEWER CROWDS
               </div>
 
               {/* Comparison Lineup */}
               <div className="space-y-4 pt-6 border-t border-[#F5F0E6]/15 text-xs font-space">
                 <div className="flex items-center justify-between pb-3 border-b border-[#F5F0E6]/10">
-                  <span className="text-[#84877F] uppercase">Hotspot: {dupe.originalName}</span>
+                  <span className="text-[#84877F] uppercase">Original Hotspot: {dupe.originalName}</span>
                   <span className="text-red-400 line-through font-bold text-sm">
                     ${totalOriginal.toLocaleString()}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between pb-3 border-b border-[#F5F0E6]/10">
-                  <span className="text-[#D7F36A] uppercase font-bold">Parallel Twin: {dupe.dupeName}</span>
+                  <span className="text-[#D7F36A] uppercase font-bold">Alternative Dupe: {dupe.dupeName}</span>
                   <span className="text-[#D7F36A] font-extrabold text-lg">
                     ${totalDupe.toLocaleString()}
                   </span>
@@ -177,10 +177,10 @@ export function ParallelCalculator() {
 
             {/* Action */}
             <a
-              href="#matches"
+              href="#explore"
               className="mt-8 w-full py-4 bg-[#D7F36A] hover:bg-[#F5F0E6] text-[#171914] font-space font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2"
             >
-              <span>INSPECT {dupe.dupeName.toUpperCase()} ITINERARY</span>
+              <span>EXPLORE {dupe.dupeName.toUpperCase()} DETAILS</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

@@ -1,252 +1,231 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { ArrowDownRight, Compass, Sparkles, Orbit } from "lucide-react";
+import { ArrowRight, Sparkles, Compass, Check, ArrowDownRight } from "lucide-react";
 import { DUPES_DATA } from "@/data/dupes";
-import { useMagnetic } from "@/hooks/useMagnetic";
 
 export function ParallelHero() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const primaryBtnRef = useMagnetic<HTMLAnchorElement>(0.35);
-  const secondaryBtnRef = useMagnetic<HTMLAnchorElement>(0.35);
+  const [activeTab, setActiveTab] = useState(0);
 
-  const heroDupe = DUPES_DATA[0]; // Positano vs Ksamil
-  const altDupe = DUPES_DATA[1];  // Santorini vs Paros
+  const featuredPairs = [
+    {
+      dreamName: "Maldives",
+      dreamCountry: "South Asia",
+      dreamCost: "$6,500",
+      dreamImg: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=80",
+      altName: "Lakshadweep",
+      altCountry: "India",
+      altCost: "$1,950",
+      altImg: "https://images.unsplash.com/photo-1589556264800-08ae9e129a8c?auto=format&fit=crop&w=1000&q=80",
+      savings: "$4,550",
+      savingsPct: "70%",
+      vibe: "Crystal Atolls & Reefs",
+    },
+    {
+      dreamName: "Santorini",
+      dreamCountry: "Greece",
+      dreamCost: "$4,200",
+      dreamImg: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1000&q=80",
+      altName: "Paros",
+      altCountry: "Greece",
+      altCost: "$1,600",
+      altImg: "https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?auto=format&fit=crop&w=1000&q=80",
+      savings: "$2,600",
+      savingsPct: "62%",
+      vibe: "Cycladic Whitewashed Alleys",
+    },
+    {
+      dreamName: "Positano / Amalfi",
+      dreamCountry: "Italy",
+      dreamCost: "$4,850",
+      dreamImg: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80",
+      altName: "Ksamil",
+      altCountry: "Albania",
+      altCost: "$1,350",
+      altImg: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=80",
+      savings: "$3,500",
+      savingsPct: "72%",
+      vibe: "Pastel Cliffs & Azure Sea",
+    },
+    {
+      dreamName: "Swiss Alps",
+      dreamCountry: "Switzerland",
+      dreamCost: "$5,600",
+      dreamImg: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1000&q=80",
+      altName: "Svaneti",
+      altCountry: "Georgia",
+      altCost: "$1,420",
+      altImg: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1000&q=80",
+      savings: "$4,180",
+      savingsPct: "75%",
+      vibe: "5,000m Glacial Peaks",
+    },
+  ];
 
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const ctx = gsap.context(() => {
-      // 1. Initial State Setup
-      gsap.set(".hero-line-inner", { yPercent: 130 });
-      gsap.set(".hero-cutout-pill", { scaleX: 0, opacity: 0, transformOrigin: "left center" });
-      gsap.set(".hero-asymmetric-plate", { y: 60, opacity: 0, rotate: -3 });
-      gsap.set(".hero-meta", { opacity: 0, y: -12 });
-      gsap.set(".hero-footer", { opacity: 0, y: 15 });
-
-      // 2. Choreographed Entrance Timeline
-      const introTl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-      introTl
-        .to(".hero-meta", {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.1,
-        })
-        .to(
-          ".hero-line-inner",
-          {
-            yPercent: 0,
-            duration: 1.1,
-            stagger: 0.14,
-            ease: "power4.out",
-          },
-          "-=0.5"
-        )
-        .to(
-          ".hero-cutout-pill",
-          {
-            scaleX: 1,
-            opacity: 1,
-            duration: 0.9,
-            ease: "expo.out",
-          },
-          "-=0.7"
-        )
-        .to(
-          ".hero-asymmetric-plate",
-          {
-            y: 0,
-            opacity: 1,
-            rotate: 0,
-            duration: 1.2,
-            ease: "power3.out",
-          },
-          "-=0.8"
-        )
-        .to(
-          ".hero-footer",
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power2.out",
-          },
-          "-=0.6"
-        );
-
-      // 3. ScrollTrigger Parallax Choreography
-      gsap.to(".hero-asymmetric-plate", {
-        y: -100,
-        rotate: 3,
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: "bottom top",
-          scrub: 1.2,
-        },
-      });
-
-      gsap.to(".hero-bg-lines", {
-        yPercent: 20,
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
+  const currentPair = featuredPairs[activeTab];
 
   return (
-    <section
-      ref={containerRef}
-      className="relative min-h-[100svh] bg-[#171914] text-[#F5F0E6] flex flex-col justify-between pt-28 pb-10 px-4 sm:px-8 lg:px-12 overflow-hidden selection:bg-[#D7F36A] selection:text-[#171914]"
-    >
-      {/* Editorial Grid Linework Background */}
-      <div className="hero-bg-lines absolute inset-0 border-x border-[#F5F0E6]/10 max-w-7xl mx-auto pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#F5F0E608_1px,transparent_1px),linear-gradient(to_bottom,#F5F0E608_1px,transparent_1px)] bg-[size:6rem_6rem] pointer-events-none" />
+    <section className="relative min-h-[95svh] bg-[#171914] text-[#F5F0E6] flex flex-col justify-between pt-28 pb-12 px-4 sm:px-8 lg:px-12 overflow-hidden selection:bg-[#D7F36A] selection:text-[#171914]">
+      {/* Subtle Grid Linework Background */}
+      <div className="absolute inset-0 border-x border-[#F5F0E6]/10 max-w-7xl mx-auto pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#F5F0E606_1px,transparent_1px),linear-gradient(to_bottom,#F5F0E606_1px,transparent_1px)] bg-[size:5rem_5rem] pointer-events-none" />
 
-      {/* Top Issue Bar */}
-      <div className="hero-meta relative z-20 flex flex-wrap items-center justify-between gap-4 max-w-7xl mx-auto w-full pt-4 border-b border-[#F5F0E6]/10 pb-4 text-xs font-space uppercase tracking-widest text-[#84877F]">
-        <div className="flex items-center gap-3">
-          <span className="w-2 h-2 rounded-full bg-[#D7F36A] animate-ping" />
-          <span className="text-[#F5F0E6] font-semibold">ISSUE 01: THE PARALLEL WORLD</span>
-        </div>
-        <div className="hidden sm:flex items-center gap-6">
-          <span>CURATED TRAVEL ARBITRAGE</span>
-          <span>•</span>
-          <span>OVER-TOURISM COUNTER-INTELLIGENCE</span>
-        </div>
-        <div className="text-[#D7F36A] font-bold">
-          GLOBAL DISPATCH DESK // 2026
-        </div>
-      </div>
-
-      {/* Main Massive Editorial Composition */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full my-auto py-10">
-        {/* Category Pill Tag */}
-        <div className="hero-meta inline-flex items-center gap-2 px-3.5 py-1 bg-[#D7F36A] text-[#171914] text-xs font-space font-bold uppercase tracking-widest mb-6">
+      {/* Main Container */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full my-auto py-8">
+        {/* Value Proposition Badge */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#D7F36A] text-[#171914] text-xs font-space font-bold uppercase tracking-widest mb-6">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>VETTED GEOGRAPHIC TWINS AT 1/3 THE COST</span>
+          <span>SMART TRAVEL ALTERNATIVES</span>
         </div>
 
-        {/* Masked Headline Lines */}
-        <div className="relative">
-          {/* Row 1 */}
-          <div className="overflow-hidden">
-            <h1 className="hero-line-inner text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] xl:text-[8.5rem] font-extrabold font-syne leading-[0.92] tracking-tighter uppercase text-[#F5F0E6]">
-              THE WORLD
-            </h1>
-          </div>
+        {/* Master Headline */}
+        <div className="max-w-4xl mb-6">
+          <h1 className="text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold font-syne leading-[0.98] sm:leading-[0.95] tracking-tight uppercase text-[#F5F0E6] break-words">
+            LOVE THE DESTINATION.
+            <br />
+            <span className="font-editorial italic font-normal text-[#FF673D]">
+              Not The Price.
+            </span>
+          </h1>
 
-          {/* Row 2 with Inset Photographic Cutout */}
-          <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 overflow-hidden my-2">
-            <div className="overflow-hidden">
-              <h1 className="hero-line-inner text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] xl:text-[8.5rem] font-extrabold font-syne leading-[0.92] tracking-tighter uppercase text-[#F5F0E6]">
-                HAS A
-              </h1>
-            </div>
-
-            {/* Inset Cutout Pill */}
-            <div className="hero-cutout-pill relative h-16 sm:h-20 lg:h-24 w-52 sm:w-64 lg:w-80 rounded-full overflow-hidden border-2 border-[#D7F36A] shadow-2xl shrink-0 my-2 lg:my-0 group cursor-pointer">
-              <Image
-                src={heroDupe.dupeImage}
-                alt="Ksamil Riviera"
-                fill
-                priority
-                sizes="320px"
-                className="object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-black/20" />
-              <div className="absolute inset-0 flex items-center justify-center text-[10px] sm:text-xs font-space font-bold uppercase tracking-wider text-white bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                KSAMIL, ALBANIA (VS POSITANO)
-              </div>
-            </div>
-          </div>
-
-          {/* Row 3 - Giant Editorial Serif Italic */}
-          <div className="overflow-hidden">
-            <h1 className="hero-line-inner text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] xl:text-[8.5rem] font-normal font-editorial italic leading-[0.92] tracking-tight text-[#FF673D]">
-              Cheaper Side.
-            </h1>
-          </div>
-
-          {/* Floating Asymmetric Photographic Plate (Offset Right) */}
-          <div className="hero-asymmetric-plate hidden xl:block absolute -top-10 right-0 w-80 aspect-[3/4] bg-[#20241E] p-3 border border-[#F5F0E6]/15 shadow-2xl">
-            <div className="relative w-full h-[78%] overflow-hidden">
-              <Image
-                src={altDupe.dupeImage}
-                alt="Paros, Greece"
-                fill
-                priority
-                sizes="320px"
-                className="object-cover"
-              />
-              <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#171914] text-[10px] font-space font-bold text-[#D7F36A] uppercase">
-                TWIN PAIR #02
-              </div>
-            </div>
-            <div className="p-3">
-              <div className="text-[11px] font-space uppercase text-[#84877F] tracking-wider">
-                PAROS (SANTORINI DUPE)
-              </div>
-              <div className="flex items-center justify-between mt-1">
-                <span className="text-sm font-bold font-syne text-[#F5F0E6]">Save $2,600</span>
-                <span className="text-[10px] font-space text-[#D7F36A] font-semibold">62% LESS</span>
-              </div>
-            </div>
-          </div>
+          <p className="text-lg sm:text-2xl font-light text-[#F5F0E6]/85 font-sans mt-6 max-w-2xl leading-relaxed">
+            Discover beautiful, more affordable alternatives to the world's most popular travel destinations. Same turquoise waters, mountain peaks, and cultural charm—for up to 75% less.
+          </p>
         </div>
 
-        {/* Editorial Subtitle & Actions Grid */}
-        <div className="hero-footer grid grid-cols-1 md:grid-cols-12 gap-8 items-end mt-12 pt-8 border-t border-[#F5F0E6]/10">
-          <div className="md:col-span-7">
-            <p className="text-lg sm:text-xl font-light text-[#F5F0E6]/85 font-editorial leading-relaxed max-w-2xl italic">
-              "Why pay €600 a night to navigate gridlocked buses in Positano or wait in a two-hour selfie queue in Oia? Nature sculpted identical coastlines and glacial peaks across parallel borders—where wild seafood dinners are €15 and the beaches are completely yours."
-            </p>
+        {/* Primary & Secondary Call to Actions */}
+        <div className="flex flex-wrap items-center gap-4 mb-14">
+          <a
+            href="#finder"
+            className="px-8 py-4 bg-[#D7F36A] hover:bg-[#F5F0E6] text-[#171914] font-space font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-2.5 shadow-xl"
+          >
+            <span>FIND MY DESTINATION DUPE</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+
+          <a
+            href="#explore"
+            className="px-7 py-4 bg-transparent border border-[#F5F0E6]/25 hover:border-[#F5F0E6] text-[#F5F0E6] font-space font-semibold text-xs uppercase tracking-widest transition-all flex items-center gap-2"
+          >
+            <span>EXPLORE DESTINATIONS</span>
+            <ArrowDownRight className="w-4 h-4" />
+          </a>
+        </div>
+
+        {/* Immediate 5-Second Visual Comparison Card Showcase */}
+        <div className="bg-[#20241E] border border-[#F5F0E6]/15 p-6 sm:p-8 shadow-2xl">
+          {/* Quick Tabs: "Dreaming of the Maldives?", "Dreaming of Santorini?", etc. */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-[#F5F0E6]/10 mb-6 gap-3">
+            <span className="text-xs font-space font-bold uppercase tracking-wider text-[#84877F] shrink-0">
+              FEATURED COMPARISONS:
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {featuredPairs.map((pair, idx) => (
+                <button
+                  key={pair.dreamName}
+                  onClick={() => setActiveTab(idx)}
+                  className={`text-xs font-space font-bold uppercase tracking-wider px-3.5 py-1.5 transition-all border ${
+                    activeTab === idx
+                      ? "bg-[#D7F36A] text-[#171914] border-[#D7F36A]"
+                      : "bg-transparent text-[#84877F] border-[#F5F0E6]/15 hover:text-white"
+                  }`}
+                >
+                  {pair.dreamName} ➔ {pair.altName}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="md:col-span-5 flex flex-wrap items-center justify-start md:justify-end gap-4">
-            <a
-              ref={primaryBtnRef}
-              href="#matches"
-              className="btn-magnetic px-8 py-4 bg-[#D7F36A] text-[#171914] font-space font-bold text-xs uppercase tracking-widest hover:bg-[#F5F0E6] transition-all flex items-center gap-2 group shadow-lg"
-            >
-              <span>INSPECT THE 8 TWINS</span>
-              <ArrowDownRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" />
-            </a>
+          {/* Two Side-by-Side Visual Comparison Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            {/* The Expensive Dream */}
+            <div className="relative p-5 bg-[#171914] border border-[#F5F0E6]/10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between text-xs font-space mb-3">
+                  <span className="px-2.5 py-0.5 bg-[#FF673D]/20 text-[#FF673D] border border-[#FF673D]/30 font-bold uppercase">
+                    DREAMING OF
+                  </span>
+                  <span className="text-[#84877F] uppercase">{currentPair.dreamCountry}</span>
+                </div>
 
-            <a
-              ref={secondaryBtnRef}
-              href="#finder"
-              className="btn-magnetic px-6 py-4 bg-transparent border border-[#F5F0E6]/25 text-[#F5F0E6] font-space font-semibold text-xs uppercase tracking-widest hover:bg-[#F5F0E6]/10 transition-all"
-            >
-              <span>LAUNCH FINDER</span>
-            </a>
+                <div className="relative aspect-[16/10] w-full overflow-hidden mb-4 border border-[#F5F0E6]/10" style={{ position: "relative" }}>
+                  <Image
+                    src={currentPair.dreamImg}
+                    alt={currentPair.dreamName}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 500px"
+                    className="object-cover filter brightness-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 text-white">
+                    <h3 className="text-2xl font-extrabold font-syne uppercase">
+                      {currentPair.dreamName}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-3 border-t border-[#F5F0E6]/10 text-xs font-space">
+                <span className="text-[#84877F]">Estimated 7-Day Stay:</span>
+                <span className="text-lg font-bold text-red-400 font-mono line-through">
+                  {currentPair.dreamCost}
+                </span>
+              </div>
+            </div>
+
+            {/* The Affordable Vetted Alternative */}
+            <div className="relative p-5 bg-[#171914] border-2 border-[#D7F36A] flex flex-col justify-between shadow-lg">
+              <div>
+                <div className="flex items-center justify-between text-xs font-space mb-3">
+                  <span className="px-2.5 py-0.5 bg-[#D7F36A] text-[#171914] font-bold uppercase">
+                    EXPLORE THE ALTERNATIVE
+                  </span>
+                  <span className="text-[#D7F36A] font-bold uppercase">
+                    SAVE {currentPair.savingsPct} ({currentPair.savings})
+                  </span>
+                </div>
+
+                <div className="relative aspect-[16/10] w-full overflow-hidden mb-4 border border-[#F5F0E6]/10" style={{ position: "relative" }}>
+                  <Image
+                    src={currentPair.altImg}
+                    alt={currentPair.altName}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 500px"
+                    className="object-cover filter brightness-95"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between text-white">
+                    <div>
+                      <h3 className="text-2xl font-extrabold font-syne uppercase text-white">
+                        {currentPair.altName}
+                      </h3>
+                      <span className="text-xs font-space text-[#D7F36A] block">
+                        {currentPair.altCountry} • {currentPair.vibe}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-3 border-t border-[#F5F0E6]/10 text-xs font-space">
+                <span className="text-[#84877F]">Estimated 7-Day Stay:</span>
+                <span className="text-2xl font-extrabold text-[#D7F36A] font-mono">
+                  {currentPair.altCost}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Ticker / Coordinates Bar */}
-      <div className="hero-footer relative z-10 max-w-7xl mx-auto w-full pt-4 border-t border-[#F5F0E6]/10 flex flex-wrap items-center justify-between text-[11px] font-space text-[#84877F] uppercase tracking-wider">
+      {/* Bottom Proof Strip */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full pt-4 border-t border-[#F5F0E6]/10 flex flex-wrap items-center justify-between text-xs font-space text-[#84877F] uppercase tracking-wider">
         <div>
-          COORDINATES: 39.7719° N, 19.9983° E (ALBANIAN IONIAN)
-        </div>
-        <div className="hidden sm:block">
-          ALGORITHM-FREE INDEPENDENT TRAVEL INTELLIGENCE
+          8 VETTED DESTINATIONS WITH ESTIMATED TRAVEL COSTS & ITINERARIES
         </div>
         <div className="text-[#D7F36A] font-bold">
-          SCROLL TO EXPLORE PARALLEL UNIVERSE ↓
+          SCROLL DOWN TO COMPARE DESTINATIONS ↓
         </div>
       </div>
     </section>
