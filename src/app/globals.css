@@ -3,67 +3,87 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, Cambria, "Times New Roman", serif;
+  --color-obsidian: #060b13;
+  --color-surface: #0b1422;
+  --color-surface-hover: #111d30;
+  --color-cream: #f7f4ee;
+  --color-cream-muted: #8e9cb0;
+  --color-coral: #e06341;
+  --color-coral-hover: #ec7454;
+  --color-gold: #d4a359;
+  --color-emerald-save: #2dd4bf;
+}
+
 :root {
-  --background: #050c16;
-  --foreground: #f3eee3;
-  --bg-primary: #050c16;
-  --bg-surface: #0a1727;
-  --bg-surface-elevated: #112239;
-  --fg-primary: #f3eee3;
-  --fg-secondary: #9ba9bb;
-  --fg-muted: #64748b;
-  --accent: #ee7a57;
-  --accent-hover: #fa8f6e;
-  --accent-gold: #f59e0b;
-  --emerald-save: #10b981;
-  --border-subtle: rgba(243, 238, 227, 0.1);
-  --border-strong: rgba(243, 238, 227, 0.22);
+  --background: #060b13;
+  --foreground: #f7f4ee;
+  --border-subtle: rgba(247, 244, 238, 0.08);
+  --border-strong: rgba(247, 244, 238, 0.16);
 }
 
 body {
-  background-color: #050c16;
-  color: #f3eee3;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #060b13;
+  color: #f7f4ee;
+  font-family: var(--font-sans);
   overflow-x: hidden;
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom scrollbar */
+h1, h2, h3, .font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Custom editorial scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050c16;
+  background: #060b13;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1b2d48;
-  border-radius: 4px;
+  background: #172437;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ee7a57;
+  background: #e06341;
 }
 
-/* Glassmorphism utility */
+/* Luxury Glassmorphism & Panel Utilities */
 .glass-panel {
-  background: rgba(10, 23, 39, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(243, 238, 227, 0.1);
+  background: rgba(11, 20, 34, 0.76);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(247, 244, 238, 0.08);
 }
 
-.glass-pill {
-  background: rgba(243, 238, 227, 0.08);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(243, 238, 227, 0.14);
+.glass-panel-elevated {
+  background: rgba(17, 29, 48, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(247, 244, 238, 0.12);
 }
 
-.glow-accent {
-  box-shadow: 0 0 35px -5px rgba(238, 122, 87, 0.3);
+.hairline-border {
+  border: 1px solid rgba(247, 244, 238, 0.08);
+}
+
+.hairline-border-b {
+  border-bottom: 1px solid rgba(247, 244, 238, 0.08);
+}
+
+.hairline-border-t {
+  border-top: 1px solid rgba(247, 244, 238, 0.08);
+}
+
+.glow-coral {
+  box-shadow: 0 0 45px -5px rgba(224, 99, 65, 0.35);
 }
 
 .badge-savings {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.3) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.4);
-  color: #34d399;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.15) 0%, rgba(13, 148, 136, 0.25) 100%);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: #2dd4bf;
 }

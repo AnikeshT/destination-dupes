@@ -5,6 +5,7 @@ import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { EditorialManifesto } from "@/components/EditorialManifesto";
 import { MarqueeGallery } from "@/components/MarqueeGallery";
+import { InteractiveComparisonLens } from "@/components/InteractiveComparisonLens";
 import { DupeExplorer } from "@/components/DupeExplorer";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
 import { HeadToHeadComparison } from "@/components/HeadToHeadComparison";
@@ -24,6 +25,7 @@ export default function Home() {
       <Hero />
       <EditorialManifesto />
       <MarqueeGallery />
+      <InteractiveComparisonLens />
       <DupeExplorer onOpenBooking={(dupe) => setActiveBookingDupe(dupe)} />
       <SavingsCalculator />
       <HeadToHeadComparison />
